@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denis Emoru Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-section">
+                <label for="profilePicInput" class="profile-photo" id="profilePhotoLabel">
+                    <img id="profilePreview" src="https://via.placeholder.com/90?text=Profile" alt="Profile picture">
+                    <span id="profileHint">Upload photo</span>
+                </label>
+                <input type="file" id="profilePicInput" accept="image/*" hidden>
+            </div>
+            <h1>📚 Denis Emoru Task Manager</h1>
+            <p>Welcome to Denis Task Manager — your personal space to organize tasks, deadlines, and reminders with ease.</p>
+            <div class="contact-box">
+                <input type="tel" id="phoneInput" placeholder="Enter phone number">
+                <button onclick="savePhoneNumber()">Save Phone</button>
+                <p id="savedPhoneText">No phone number saved yet.</p>
+            </div>
+        </header>
+
+        <section class="add-task">
+            <input type="text" id="taskInput" placeholder="Enter task: e.g CAT 1 - Programming">
+            <input type="date" id="dateInput">
+            <select id="typeInput">
+                <option value="Assignment">Assignment</option>
+                <option value="CAT">CAT</option>
+                <option value="Exam">Exam</option>
+                <option value="Other">Other</option>
+            </select>
+            <select id="priorityInput">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+            <input type="time" id="reminderInput">
+            <textarea id="notesInput" placeholder="Notes (optional)"></textarea>
+            <input type="file" id="fileInput" class="file-input">
+            <button onclick="addTask()">Add Task</button>
+        </section>
+
+        <section class="edit-task" id="editTaskSection" hidden>
+            <h3>Edit Task</h3>
+            <input type="hidden" id="editTaskId">
+            <input type="text" id="editTaskInput" placeholder="Updated task">
+            <input type="date" id="editDateInput">
+            <select id="editTypeInput">
+                <option value="Assignment">Assignment</option>
+                <option value="CAT">CAT</option>
+                <option value="Exam">Exam</option>
+                <option value="Other">Other</option>
+            </select>
+            <select id="editPriorityInput">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+            <input type="time" id="editReminderInput">
+            <textarea id="editNotesInput" placeholder="Notes (optional)"></textarea>
+            <input type="file" id="editFileInput" class="file-input">
+            <p id="editAttachmentHint">No attachment yet</p>
+            <div class="edit-actions">
+                <button onclick="saveEditedTask()">Save Changes</button>
+                <button class="secondary-btn" onclick="cancelEdit()">Cancel</button>
+            </div>
+        </section>
+
+        <section class="tasks">
+            <div class="tasks-header">
+                <h2>My Tasks</h2>
+                <div class="toolbar">
+                    <input type="text" id="searchInput" placeholder="Search tasks...">
+                    <select id="filterSelect">
+                        <option value="All">All Categories</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="CAT">CAT</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <button id="clearCompletedBtn" class="secondary-btn" onclick="clearCompletedTasks()">Clear Completed</button>
+                    <button id="themeToggle" class="secondary-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+                </div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <strong id="completedCount">0</strong>
+                    <span>Completed</span>
+                </div>
+                <div class="stat-card">
+                    <strong id="pendingCount">0</strong>
+                    <span>Pending</span>
+                </div>
+                <div class="stat-card">
+                    <strong id="overdueCount">0</strong>
+                    <span>Overdue</span>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-labels">
+                    <span>Task Progress</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="taskList"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
